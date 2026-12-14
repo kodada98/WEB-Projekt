@@ -1,0 +1,91 @@
+<?php
+// Bez pole – nepraktické pro větší množství dat:
+$predmet1 = "Programování";
+$predmet2 = "Databáze";
+$predmet3 = "Počítačové sítě";
+// S polem – všechny hodnoty pohromadě v jedné proměnné:
+$predmety = ["Programování", "Databáze", "Počítačové sítě"];
+echo $predmety[0]; // Vypíše: Programování
+
+Důležité pojmy: Pole (array) = proměnná uchovávající více hodnot najednou. Prvek pole (element) = jedna
+konkrétní položka uložená v poli. Index / klíč = unikátní identifikátor (adresa) prvku. Hodnota (value) =
+samotný údaj uložený na daném místě.
+
+
+
+
+2. Indexované pole – prvky seřazené podle čísla
+V indexovaném poli jsou prvky uloženy za sebou a PHP jim automaticky přiřazuje celočíselné indexy.
+Zásadním pravidlem v PHP (stejně jako v C, JavaScriptu či Pythonu) je, že číslování začíná vždy od nuly
+(0). První prvek má tedy index [0], druhý [1] a třetí [2].
+Pole vytváříme pomocí hranatých závorek [ ]. Nový prvek na konec existujícího pole přidáme zápisem
+prázdných hranatých závorek $pole[] = hodnota. Aktuální počet prvků v poli zjistíme vestavěnou funkcí
+count($pole).
+<?php
+$mesta = ["Praha", "Plzeň", "Brno"];
+echo $mesta[0] . "<br>"; // Vypíše: Praha
+echo $mesta[2] . "<br>"; // Vypíše: Brno
+// Úprava existujícího prvku:
+$mesta[1] = "Rokycany";
+// Přidání nového prvku na konec pole:
+$mesta[] = "Ostrava";
+echo "Počet měst v poli: " . count($mesta); // Vypíše: 4
+
+
+
+
+
+4. Asociativní pole – vlastní pojmenované klíče
+Číselné indexy [0], [1], [2] se skvěle hodí pro seznamy stejnorodých položek (města, známky, teploty).
+Když ale potřebujeme uložit údaje o jedné konkrétní entitě – například kartu studenta nebo detail
+produktu – čísla nejsou přehledná. Nevěděli bychom, zda $student[1] znamená příjmení, věk nebo
+ročník.
+Asociativní pole řeší tento problém tím, že místo číselných indexů používá vlastní textové klíče (názvy
+vlastností). Klíč a jeho hodnotu spojujeme operátorem dvojité šipky =&gt; (rovná se a větší než).
+ZÁKLADNÍ SYNTAXE ASOCIATIVNÍHO POLE
+<?php
+$student = [
+    "jmeno"    => "Lukáš",
+    "prijmeni" => "Novák",
+    "rocnik"   => 2,
+    "prumer"   => 1.65
+];
+echo "Student: " . $student["jmeno"] . " " . $student["prijmeni"] . "<br>";
+// Úprava hodnoty pod existujícím klíčem:
+$student["prumer"] = 1.50;
+// Přidání nové dvojice klíč => hodnota:
+$student["trida"] = "2.B";
+
+
+
+4.1 Cyklus foreach s klíčem i hodnotou
+Chceme-li v cyklu foreach získat nejen hodnotu prvku, ale také jeho klíč, použijeme rozšířený zápis
+foreach ($pole as $klic =&gt; $hodnota). Tento postup je ideální například pro vypsání všech vlastností
+záznamu do HTML tabulky.
+<?php
+$auto = [
+    "Značka" => "Škoda Octavia",
+    "Rok výroby" => 2021,
+    "Palivo" => "Benzín",
+    "Výkon" => "110 kW"
+];
+echo "<table border='1'>";
+foreach ($auto as $parametr => $hodnota) {
+    echo "<tr><th>$parametr</th><td>$hodnota</td></tr>";
+}
+echo "</table>";
+
+
+
+
+5. Užitečné vestavěné funkce pro práci s polemPHP obsahuje desítky hotových funkcí, 
+které nám ušetří psaní zbytečných cyklů pro běžné operace, jako je zjištění délky pole, hledání konkrétní položky nebo seřazení dat. 
+FunkceCo děláUkázka použitícount($pole)Vrátí počet prvků v poli.$pocet = count($items);in_array($co, $pole)Vrátí true, pokud se hodnota v poli nachází, jinak false.if (in_array("PHP", $jazyky)) { ... }
+array_sum($pole)Spočítá součet všech číselných hodnot v poli.$celkem = array_sum($ceny);sort($pole)Seřadí indexované pole vzestupně (od nejmenšího / A–Z).sort($cisla);implode($oddelovac, $pole)
+Spojí všechny prvky pole do jednoho textového řetězce.echo implode(", ", $mesta);UKÁZKA: HLEDÁNÍ PRVKU A SPOJENÍ DO TEXTUPHP<?php
+$kody = ["A10", "B25", "C99"];
+if (in_array("B25", $kody)) {
+    echo "Kód B25 je platný.<br>";
+}
+sort($kody);
+echo "Dostupné kódy: " . implode(", ", $kody);

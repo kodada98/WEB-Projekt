@@ -1,12 +1,12 @@
 UKÁZKA PHP
-&lt;?php
+<?php
 // Bez cyklu:
-echo &quot;Ahoj&lt;br&gt;&quot;;
-echo &quot;Ahoj&lt;br&gt;&quot;;
-echo &quot;Ahoj&lt;br&gt;&quot;;
+echo "Ahoj<br>";
+echo "Ahoj<br>";
+echo "Ahoj<br>";
 // S cyklem:
-for ($i = 1; $i &lt;= 3; $i++) {
-echo &quot;Ahoj&lt;br&gt;&quot;;
+for ($i = 1; $i <= 3; $i++) {
+    echo "Ahoj<br>";
 }
 
 
@@ -14,9 +14,9 @@ echo &quot;Ahoj&lt;br&gt;&quot;;
 Cyklus for se často používá tehdy, když dopředu víme, kolikrát chceme určitou činnost zopakovat.
 Obsahuje tři části: inicializaci, podmínku a změnu počítadla.
 ZÁKLADNÍ SYNTAXE
-&lt;?php
-for ($i = 1; $i &lt;= 5; $i++) {
-echo &quot;$i&lt;br&gt;&quot;;
+<?php
+for ($i = 1; $i <= 5; $i++) {
+    echo "$i<br>";
 }
 
 
@@ -24,14 +24,17 @@ echo &quot;$i&lt;br&gt;&quot;;
 Operátor ++ zvýší hodnotu proměnné o 1 a -- ji sníží o 1. Pro běžné jednoduché počítadlo můžeme
 používat zápis $i++ nebo $i--. Krok může být i jiný než 1, například $i += 2.
 PŘÍKLADY: ODPOČÍTÁVÁNÍ A KROK PO DVOU
-&lt;?php
+<?php
 // Odpočítávání od 5 do 1
-for ($i = 5; $i &gt;= 1; $i--) {
-echo &quot;$i&lt;br&gt;&quot;;
+<?php
+// Odpočítávání od 5 do 1
+for ($i = 5; $i >= 1; $i--) {
+    echo "$i<br>";
 }
+
 // Sudá čísla od 2 do 10
-for ($i = 2; $i &lt;= 10; $i += 2) {
-echo &quot;$i &quot;;
+for ($i = 2; $i <= 10; $i += 2) {
+    echo "$i ";
 }
 Očekávaný výsledek: první cyklus vypíše 5, 4, 3, 2, 1 na samostatné řádky. Druhý cyklus vypíše 2 4 6 8
 10.
@@ -42,12 +45,13 @@ Očekávaný výsledek: první cyklus vypíše 5, 4, 3, 2, 1 na samostatné řá
 Počítadlo sleduje pořadí průchodu cyklem. Akumulátor je proměnná, do které postupně přičítáme dílčí
 výsledky – například když chceme vypočítat součet čísel od 1 do 10.
 UKÁZKA: SOUČET 1 AŽ 10
-&lt;?php
+<?php
 $sum = 0; // akumulátor musí začínat na nule
-for ($i = 1; $i &lt;= 10; $i++) {
-$sum += $i;
+for ($i = 1; $i <= 10; $i++) {
+    $sum += $i;
 }
-echo &quot;Součet: $sum&quot;; // Součet: 55
+echo "Součet: $sum"; // Součet: 55
+```[cite: 2]
 Proč $sum = 0 před cyklem? Kdybychom akumulátor v každé iteraci nastavili znovu na nulu, předchozí
 součet bychom ztratili.
 
@@ -58,12 +62,12 @@ PHP cyklus může vytvářet HTML prvky. Následující příklad vygeneruje pě
 bychom pětkrát ručně zapisovali značku &lt;li&gt;.
 UKÁZKA: HTML SEZNAM
 
-&lt;?php
-echo &quot;&lt;ul&gt;&quot;;
-for ($i = 1; $i &lt;= 5; $i++) {
-echo &quot;&lt;li&gt;Položka $i&lt;/li&gt;&quot;;
+<?php
+echo "<ul>";
+for ($i = 1; $i <= 5; $i++) {
+    echo "<li>Položka $i</li>";
 }
-echo &quot;&lt;/ul&gt;&quot;;
+echo "</ul>";
 
 
 
@@ -72,22 +76,22 @@ echo &quot;&lt;/ul&gt;&quot;;
 Cyklus do...while se od while liší tím, že podmínku kontroluje až PO vykonání těla. Tělo cyklu se tedy
 provede vždy alespoň jednou. Za uzavírací závorkou podmínky je povinný středník.
 ZÁKLADNÍ SYNTAXE DO...WHILE
-&lt;?php
+<?php
 $counter = 1;
 do {
-echo &quot;$counter&lt;br&gt;&quot;;
-$counter++;
-} while ($counter &lt;= 3);
+    echo "$counter<br>";
+    $counter++;
+} while ($counter <= 3);
 
 5.1 Důležitý rozdíl při nepravdivé podmínce
 POROVNÁNÍ WHILE A DO...WHILE
-&lt;?php
+<?php
 $number = 10;
-while ($number &lt; 5) {
-echo &quot;WHILE se vykonal&lt;br&gt;&quot;;
+while ($number < 5) {
+    echo "WHILE se vykonal<br>";
 }
 do {
-echo &quot;DO-WHILE se vykonal&lt;br&gt;&quot;;
-} while ($number &lt; 5);
+    echo "DO-WHILE se vykonal<br>";
+} while ($number < 5);
 První cyklus nevypíše nic, protože 10 &lt; 5 je nepravda. Druhý vypíše „DO-WHILE se vykonal“ přesně
 jednou, protože se podmínka kontroluje až na konci.
